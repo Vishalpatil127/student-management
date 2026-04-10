@@ -1,0 +1,162 @@
+<%- include('layout', { title: title, currentPath: currentPath, body: `
+  <section class="dashboard-page">
+    <div class="dashboard-hero">
+      <div class="card welcome-card">
+        <div>
+          <p class="eyebrow accent">Ready to focus today?</p>
+          <h1>Hi, ${currentUser.name}.</h1>
+          <p class="muted">Your productivity hub is ready — get a clear view of tasks, sessions, and what matters most.</p>
+        </div>
+        <div class="welcome-bottom">
+          <div class="welcome-pill">
+            <span class="status-dot"></span>
+            <span>Study streak: 4 days</span>
+          </div>
+          <div class="welcome-actions">
+            <a href="/tasks" class="btn btn-primary-pill">View tasks</a>
+            <a href="/planner" class="btn btn-secondary-pill">Plan session</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card progress-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow accent">Productivity</p>
+            <h3>Today’s progress</h3>
+          </div>
+          <span class="productivity-icon">⚡</span>
+        </div>
+        <div class="progress-ring-wrap">
+          <div class="progress-ring">
+            <div class="progress-ring-fill"></div>
+            <div class="progress-ring-center">
+              <span>72%</span>
+              <p>completed</p>
+            </div>
+          </div>
+        </div>
+        <div class="progress-summary">
+          <div>
+            <strong>${summary.completedTasks}</strong>
+            <p>Completed</p>
+          </div>
+          <div>
+            <strong>${summary.pendingTasks}</strong>
+            <p>Pending</p>
+          </div>
+          <div>
+            <strong>${summary.totalTasks}</strong>
+            <p>Total tasks</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="card snapshot-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow accent">Weekly snapshot</p>
+            <h3>Performance overview</h3>
+          </div>
+          <span>📈</span>
+        </div>
+        <div class="snapshot-grid">
+          <div class="snapshot-item snapshot-blue">
+            <div class="snapshot-icon">📋</div>
+            <div>
+              <h4>${summary.totalTasks}</h4>
+              <p>Total tasks</p>
+            </div>
+          </div>
+          <div class="snapshot-item snapshot-green">
+            <div class="snapshot-icon">✅</div>
+            <div>
+              <h4>${summary.completedTasks}</h4>
+              <p>Completed</p>
+            </div>
+          </div>
+          <div class="snapshot-item snapshot-orange">
+            <div class="snapshot-icon">⏳</div>
+            <div>
+              <h4>${summary.pendingTasks}</h4>
+              <p>Pending</p>
+            </div>
+          </div>
+          <div class="snapshot-item snapshot-indigo">
+            <div class="snapshot-icon">📅</div>
+            <div>
+              <h4>${summary.upcomingSessions}</h4>
+              <p>Upcoming sessions</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card focus-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow accent">Focus timer</p>
+            <h3>Pomodoro session</h3>
+          </div>
+          <span>⏱️</span>
+        </div>
+        <div class="focus-body">
+          <div class="focus-ring">
+            <div class="focus-ring-inner">
+              <span id="timerDisplay">25:00</span>
+            </div>
+          </div>
+          <div class="timer-actions">
+            <button id="timerStart" class="btn btn-primary-pill">Start</button>
+            <button id="timerPause" class="btn btn-secondary-pill">Pause</button>
+            <button id="timerReset" class="btn btn-ghost-pill">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card priorities-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow accent">Today’s priorities</p>
+            <h3>What to tackle next</h3>
+          </div>
+        </div>
+        <ul class="priority-list">
+          ${todayTasks.length ? todayTasks.map((task) => `
+            <li>
+              <div>${task.title}</div>
+              <span class="status-pill ${task.status === 'Completed' ? 'status-green' : 'status-yellow'}">${task.status}</span>
+            </li>
+          `).join('') : '<li class="empty-state">No tasks due today. Create your next focus goal.</li>'}
+        </ul>
+      </div>
+
+      <div class="card sessions-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow accent">Next session</p>
+            <h3>Upcoming agenda</h3>
+          </div>
+        </div>
+        <div class="session-card-content">
+          ${upcoming.length ? `
+            <p class="session-name">${upcoming[0].subject}</p>
+            <p class="session-detail">${new Date(upcoming[0].startTime).toLocaleString()}</p>
+            <div class="session-meta">
+              <span>📚 ${upcoming[0].location || 'Study session'}</span>
+              <span>⏳ ${upcoming[0].duration || '45 min'}</span>
+            </div>
+          ` : `
+            <p class="empty-state">No upcoming sessions yet. Add one in planner to stay on track.</p>
+          `}
+        </div>
+        <div class="quick-links">
+          <a href="/tasks" class="btn btn-secondary-pill">Review tasks</a>
+          <a href="/planner" class="btn btn-ghost-pill">Plan session</a>
+        </div>
+      </div>
+    </div>
+  </section>
+` }) %>

@@ -1,0 +1,67 @@
+<%- include('layout', { title: title, currentPath: currentPath, body: `
+  <section class="page-panel">
+    <div class="page-header">
+      <div>
+        <p class="eyebrow">Study Planner</p>
+        <h2>Schedule your sessions</h2>
+      </div>
+      <form action="/planner" method="GET" class="filter-row">
+        <select name="status">
+          <option value="All" ${status === 'All' ? 'selected' : ''}>All sessions</option>
+          <option value="Scheduled" ${status === 'Scheduled' ? 'selected' : ''}>Scheduled</option>
+          <option value="Completed" ${status === 'Completed' ? 'selected' : ''}>Completed</option>
+        </select>
+        <button type="submit" class="btn-small">Filter</button>
+      </form>
+    </div>
+
+    <form action="/planner" method="POST" class="form-card planner-form">
+      <label>Subject</label>
+      <input type="text" name="subject" required />
+      <label>Description</label>
+      <textarea name="description"></textarea>
+      <div class="form-row split">
+        <div>
+          <label>Start Time</label>
+          <input type="datetime-local" name="startTime" required />
+        </div>
+        <div>
+          <label>End Time</label>
+          <input type="datetime-local" name="endTime" required />
+        </div>
+      </div>
+      <button type="submit" class="btn">Add Study Session</button>
+    </form>
+
+    <div class="card table-card">
+      <h3>Planned Sessions</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>When</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${sessions.length ? sessions.map((session) => `
+            <tr>
+              <td>${session.subject}</td>
+              <td>${new Date(session.startTime).toLocaleString()} - ${new Date(session.endTime).toLocaleTimeString()}</td>
+              <td>${session.status}</td>
+              <td class="table-actions">
+                <form action="/planner/${session._id}/complete" method="POST">
+                  <button type="submit" class="btn-small">${session.status === 'Completed' ? 'Undo' : 'Complete'}</button>
+                </form>
+                <form action="/planner/${session._id}/delete" method="POST">
+                  <button type="submit" class="btn-small btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          `).join('') : '<tr><td colspan="4">No study sessions planned yet.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </section>
+` }) %>

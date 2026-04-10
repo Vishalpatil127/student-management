@@ -1,0 +1,40 @@
+<%- include('layout', { title: title, currentPath: currentPath, body: `
+  <section class="page-panel">
+    <div class="page-header">
+      <div>
+        <p class="eyebrow">Notes</p>
+        <h2>Capture study ideas</h2>
+      </div>
+      <form action="/notes" method="GET" class="filter-row">
+        <input type="search" name="q" placeholder="Search notes or tags..." value="${q}" />
+        <button type="submit" class="btn-small">Search</button>
+      </form>
+    </div>
+
+    <form action="/notes" method="POST" class="form-card note-form">
+      <label>Title</label>
+      <input type="text" name="title" required />
+      <label>Content</label>
+      <textarea name="content" rows="5" required></textarea>
+      <label>Tags (comma separated)</label>
+      <input type="text" name="tags" />
+      <button type="submit" class="btn">Save Note</button>
+    </form>
+
+    <div class="card notes-grid">
+      ${notes.length ? notes.map((note) => `
+        <article class="note-card">
+          <h3>${note.title}</h3>
+          <p>${note.content}</p>
+          <div class="note-meta">
+            <span>${new Date(note.createdAt).toLocaleDateString()}</span>
+            <span>${note.tags.join(', ')}</span>
+          </div>
+          <form action="/notes/${note._id}/delete" method="POST">
+            <button type="submit" class="btn-small btn-danger">Delete</button>
+          </form>
+        </article>
+      `).join('') : '<div class="empty-state">No notes match your search yet.</div>'}
+    </div>
+  </section>
+` }) %>

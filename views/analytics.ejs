@@ -1,0 +1,48 @@
+<%- include('layout', { title: title, currentPath: currentPath, body: `
+  <section class="page-panel">
+    <h2>Progress Analytics</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Tasks</h3>
+        <p>${metrics.totalTasks}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Completed Tasks</h3>
+        <p>${metrics.completedTasks}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Pending Tasks</h3>
+        <p>${metrics.pendingTasks}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Study Sessions</h3>
+        <p>${metrics.totalSessions}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Completed Sessions</h3>
+        <p>${metrics.completedSessions}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Study Hours</h3>
+        <p>${metrics.studyHours}</p>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <h3>Task Completion Rate</h3>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: ${metrics.completionRate}%;"></div>
+      </div>
+      <p>${metrics.completionRate}% tasks completed</p>
+    </div>
+
+    <div class="card chart-card">
+      <h3>Priority Breakdown</h3>
+      <ul class="priority-list">
+        <li>High: ${metrics.priorityCounts.High}</li>
+        <li>Medium: ${metrics.priorityCounts.Medium}</li>
+        <li>Low: ${metrics.priorityCounts.Low}</li>
+      </ul>
+    </div>
+  </section>
+` }) %>

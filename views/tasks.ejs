@@ -1,0 +1,137 @@
+<%- include('layout', { title: title, currentPath: currentPath, body: `
+  <section class="page-panel">
+    <div class="page-header">
+      <div>
+        <p class="eyebrow">Tasks</p>
+        <h2>Manage your workload</h2>
+      </div>
+    </div>
+
+    <div class="tasks-summary-grid">
+      <div class="stat-card">
+        <p class="stat-label">Total Tasks</p>
+        <p class="stat-value">${tasks.length}</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Pending</p>
+        <p class="stat-value">${tasks.filter((task) => task.status === 'Pending').length}</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Completed</p>
+        <p class="stat-value">${tasks.filter((task) => task.status === 'Completed').length}</p>
+      </div>
+    </div>
+
+    <div class="tasks-container">
+      <!-- Left Column: Form -->
+      <div class="tasks-sidebar">
+        <div class="form-card task-form-wrapper">
+          <h3 class="section-heading">Create New Task</h3>
+          <form action="/tasks" method="POST" class="task-form">
+            <div class="form-group">
+              <label for="title">Title *</label>
+              <input type="text" id="title" name="title" placeholder="Enter task title" required />
+            </div>
+            <div class="form-group">
+              <label for="description">Description</label>
+              <textarea id="description" name="description" placeholder="Add task details..." rows="3"></textarea>
+            </div>
+            <div class="form-row split">
+              <div class="form-group">
+                <label for="dueDate">Due Date</label>
+                <input type="date" id="dueDate" name="dueDate" />
+              </div>
+              <div class="form-group">
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                  <option>Medium</option>
+                  <option>High</option>
+                  <option>Low</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-full">Add Task</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Column: Tasks List -->
+      <div class="tasks-main">
+        <!-- Filter Bar -->
+        <div class="filter-container">
+          <form action="/tasks" method="GET" class="filter-bar">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="8" cy="8" r="6"></circle>
+                <path d="M12 12L16 16"></path>
+              </svg>
+              <input type="search" placeholder="Search tasks..." name="search" value="${search}" />
+            </div>
+            <div class="filter-group">
+              <select name="status" class="filter-select">
+                <option value="All">All statuses</option>
+                <option value="Pending" ${status === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="Completed" ${status === 'Completed' ? 'selected' : ''}>Completed</option>
+              </select>
+              <select name="priority" class="filter-select">
+                <option value="All">All priorities</option>
+                <option value="High" ${priority === 'High' ? 'selected' : ''}>High Priority</option>
+                <option value="Medium" ${priority === 'Medium' ? 'selected' : ''}>Medium Priority</option>
+                <option value="Low" ${priority === 'Low' ? 'selected' : ''}>Low Priority</option>
+              </select>
+              <button type="submit" class="btn btn-small">Apply Filters</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tasks Display -->
+        <div class="tasks-display">
+          ${tasks.length ? tasks.map((task) => `
+            <div class="task-card priority-${task.priority.toLowerCase()} status-${task.status.toLowerCase()}">
+              <div class="task-header">
+                <div class="task-title-section">
+                  <h4>${task.title}</h4>
+                  <p class="task-description">${task.description || 'No description'}</p>
+                </div>
+                <div class="task-badges">
+                  <span class="badge priority-badge priority-${task.priority.toLowerCase()}">${task.priority}</span>
+                  <span class="badge status-badge status-${task.status.toLowerCase()}">${task.status}</span>
+                </div>
+              </div>
+
+              <div class="task-meta">
+                <div class="meta-item">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="2" y="3" width="12" height="12" rx="1"></rect>
+                    <path d="M5 1v4M11 1v4"></path>
+                    <path d="M2 7h12"></path>
+                  </svg>
+                  <span>${task.dueDate ? new Date(task.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'No due date'}</span>
+                </div>
+              </div>
+
+              <div class="task-actions">
+                <form action="/tasks/${task._id}/complete" method="POST">
+                  <button type="submit" class="btn btn-small ${task.status === 'Completed' ? 'btn-secondary' : 'btn-success'}">
+                    ${task.status === 'Completed' ? '↶ Undo' : '✓ Mark Done'}
+                  </button>
+                </form>
+                <form action="/tasks/${task._id}/delete" method="POST">
+                  <button type="submit" class="btn btn-small btn-danger-outline">Delete</button>
+                </form>
+              </div>
+            </div>
+          `).join('') : `
+            <div class="empty-state">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5">
+                <path d="M8 10h32m-28 8h24m-20 8h16"></path>
+                <rect x="8" y="6" width="32" height="32" rx="2"></rect>
+              </svg>
+              <p>No tasks created yet. Start by adding your first task!</p>
+            </div>
+          `}
+        </div>
+      </div>
+    </div>
+  </section>
+` }) %>
